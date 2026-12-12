@@ -1,0 +1,20 @@
+# =============================================================================
+# SkillSwap MySQL JDBC Configuration Template
+# =============================================================================
+# Setup steps:
+#   1. Run sql/schema.sql in MySQL:
+#        mysql -u root -p < sql/schema.sql
+#   2. Copy this file to config/db.properties:
+#        cp config/db.properties.example config/db.properties
+#   3. Fill in your MySQL username and password below (never commit db.properties).
+#
+# Alternatively, set environment variables:
+#   SKILLSWAP_DB_URL=jdbc:mysql://localhost:3306/skillswap_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+#   SKILLSWAP_DB_USER=root
+#   SKILLSWAP_DB_PASSWORD=your_mysql_password
+# =============================================================================
+
+db.url=jdbc:mysql://localhost:3306/skillswap_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=root
+db.password=
+

@@ -1,0 +1,7 @@
+# Sample Token File parsed using java.io.StreamTokenizer
+# Format: "Skill Name" "Category"
+"Docker" "DevOps"
+"Kotlin" "Mobile"
+"Public Speaking" "Soft Skills"
+"Figma" "Designing"
+

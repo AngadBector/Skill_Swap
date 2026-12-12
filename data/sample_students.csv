@@ -1,0 +1,4 @@
+student_id,name,email,department,semester,avg_rating,review_count,teach_skills,learn_skills,bio
+2510990401,Ananya Gupta,ananya@chitkara.edu,Computer Science,4,0.00,0,SQL;Java,UI/UX Design;Photography,Backend developer interested in product design
+2510990402,Vikram Nair,vikram@chitkara.edu,Electronics,5,0.00,0,C++;Embedded Systems,Python;Machine Learning,Robotics club mentor eager to learn ML
+

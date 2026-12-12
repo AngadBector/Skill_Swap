@@ -1,0 +1,23 @@
+# Compiled classes
+bin/
+out/
+target/
+*.class
+
+# Local DB credentials (keep passwords out of version control)
+config/db.properties
+
+# Generated runtime exports & reports
+reports/*.txt
+data/*_backup.csv
+
+# IDE & Editor files
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
