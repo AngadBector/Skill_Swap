@@ -37,6 +37,7 @@ public class SkillSwapTestSuite {
         runTest("10. Concurrency (Producer-Consumer, Daemon Thread, Join & Synchronized Lock)", SkillSwapTestSuite::testMultithreading);
         runTest("11. JDBC Configuration & Connection Failure Diagnostics", SkillSwapTestSuite::testDatabaseErrorHandling);
         runTest("12. Empty Collections & Boundary Behavior", SkillSwapTestSuite::testEmptyCollections);
+        runTest("13. Login Password Normalization, Email & Password Rules", SkillSwapTestSuite::testCredentialValidation);
 
         System.out.println("\n=======================================================");
         System.out.printf("TEST SUMMARY: %d PASSED, %d FAILED%n", passed, failed);
@@ -415,5 +416,45 @@ public class SkillSwapTestSuite {
         Student lone = new Student("S-1", "Lone", "lone@test.edu", "password123", "CSE", 1);
         assertTrue(matcher.findMatches(lone, List.of(lone)).isEmpty(), "Empty teach skills gives 0 matches");
         assertTrue(GenericUtils.findMax(Collections.<Student>emptyList()).isEmpty(), "Generic findMax on empty list");
+    }
+
+    private static void testCredentialValidation() throws Exception {
+        SkillSwapManager manager = new SkillSwapManager(false);
+
+        // Password stored trimmed at registration must still log in with the same input.
+        Student s = manager.register("", "Space User", "space@test.edu", "  secret123  ", "CSE", 3, "");
+        assertTrue(manager.login(s.getStudentId(), "  secret123  ") instanceof Student,
+                "Login with the exact registration input (surrounding spaces) must succeed");
+        assertTrue(manager.login(s.getStudentId(), "secret123") instanceof Student,
+                "Login with the trimmed password must succeed");
+        assertTrue(manager.login(s.getStudentId(), "secret124") == null, "Wrong password must still fail");
+        assertTrue(manager.login(s.getStudentId(), null) == null, "Null password must fail safely");
+
+        // Email format rules
+        String[] badEmails = {"a b@x.com", "a@@b.com", "noatsign.com", "user@domain", "user@.com", "user@x..com"};
+        for (String bad : badEmails) {
+            boolean rejected = false;
+            try {
+                InputValidator.validateEmail(bad);
+            } catch (InvalidInputException e) {
+                rejected = true;
+            }
+            assertTrue(rejected, "Email should be rejected: " + bad);
+        }
+        assertEquals("name.surname@chitkara.edu.in", InputValidator.validateEmail(" name.surname@chitkara.edu.in "),
+                "Valid multi-part domain email should be accepted and trimmed");
+
+        // Password strength rules
+        String[] weakPasswords = {"short1", "abcdefgh", "12345678", "   "};
+        for (String weak : weakPasswords) {
+            boolean rejected = false;
+            try {
+                InputValidator.validatePassword(weak);
+            } catch (InvalidInputException e) {
+                rejected = true;
+            }
+            assertTrue(rejected, "Weak password should be rejected: '" + weak + "'");
+        }
+        assertEquals("goodPass9", InputValidator.validatePassword("goodPass9"), "Strong password accepted");
     }
 }

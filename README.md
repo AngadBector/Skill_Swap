@@ -322,6 +322,7 @@ All 12 test cases are automated in [SkillSwapTestSuite.java](file:///Users/angad
 | 10 | Multithreading & Concurrency | Producer-Consumer `wait()`/`notifyAll()`, daemon `NotificationThread`, `join()`, `synchronized` lock counter | All requests processed; synchronized counter reaches exact expected sum | PASS |
 | 11 | JDBC Config & Failure Handling | Unconfigured `DBConnection` & unreachable host/port connection attempt | Throws `DatabaseException` with clear setup instructions | PASS |
 | 12 | Empty Collections & Boundaries | `StudentService` empty min/max, `MatchingService` with 0 teach skills, `GenericUtils.findMax` empty list | Returns `Optional.empty()` / empty list safely without NPE | PASS |
+| 13 | Credential Validation | Login with spaces around password, malformed emails (`a b@x.com`, `a@@b.com`, `user@domain`), weak passwords (`abcdefgh`, `12345678`) | Login matches registration; bad emails and weak passwords throw `InvalidInputException` | PASS |
 
 ---
 
@@ -337,4 +338,4 @@ All 12 test cases are automated in [SkillSwapTestSuite.java](file:///Users/angad
 | Name | GitHub | Role |
 |---|---|---|
 | Angad Bector | [@AngadBector](https://github.com/AngadBector) | Original author: design and implementation |
-| Manish | [@Manish1542545211](https://github.com/Manish1542545211) | Contributor: code cleanup |
+| Manish | [@Manish1542545211](https://github.com/Manish1542545211) | Contributor: login fix, email and password validation, code cleanup |
