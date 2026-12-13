@@ -5,6 +5,8 @@ package com.skillswap.exception;
  * (e.g., self-exchange, incompatible skills, or uncompleted state).
  */
 public class ExchangeNotAllowedException extends Exception {
+    private static final long serialVersionUID = 1L;
+
     public ExchangeNotAllowedException(String message) {
         super(message);
     }

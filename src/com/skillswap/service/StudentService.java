@@ -8,6 +8,8 @@ import com.skillswap.model.Student;
 import com.skillswap.model.User;
 import com.skillswap.util.InputValidator;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -121,10 +123,24 @@ public class StudentService {
         if (user == null) {
             user = usersByEmail.get(key);
         }
-        if (user != null && user.getPassword().equals(password)) {
+        if (user != null && passwordsMatch(user.getPassword(), password)) {
             return user;
         }
         return null;
+    }
+
+    /**
+     * Compares the stored password with a login attempt. The attempt is normalized
+     * the same way as at registration (surrounding spaces removed), and the check
+     * runs in constant time so response timing does not leak how many characters matched.
+     */
+    private static boolean passwordsMatch(String stored, String attempt) {
+        if (stored == null) {
+            return false;
+        }
+        byte[] expected = stored.getBytes(StandardCharsets.UTF_8);
+        byte[] actual = InputValidator.normalizePassword(attempt).getBytes(StandardCharsets.UTF_8);
+        return MessageDigest.isEqual(expected, actual);
     }
 
     public synchronized Student findByStudentId(String studentId) throws StudentNotFoundException {

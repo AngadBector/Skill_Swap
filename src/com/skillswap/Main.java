@@ -163,7 +163,7 @@ public class Main {
             System.out.print("College Email: ");
             String email = InputValidator.validateEmail(scanner.nextLine());
 
-            System.out.print("Password (min 6 chars): ");
+            System.out.print("Password (min 8 chars, letters + numbers): ");
             String password = InputValidator.validatePassword(scanner.nextLine());
 
             System.out.print("Department (e.g. Computer Science): ");
