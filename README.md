@@ -329,3 +329,12 @@ All 12 test cases are automated in [SkillSwapTestSuite.java](file:///Users/angad
 
 - **Limitations:** Passwords in demo mode are stored in plain text for beginner readability (in production, hash passwords with BCrypt/Argon2). Without `config/db.properties`, data resets when the JVM exits unless exported to CSV.
 - **Future Scope:** REST API backend (Spring Boot / Jakarta EE), password hashing, real-time WebSocket chat between matched students, and automated email/calendar reminders for `ExchangeSession` schedules.
+
+---
+
+## 15. Contributors
+
+| Name | GitHub | Role |
+|---|---|---|
+| Angad Bector | [@AngadBector](https://github.com/AngadBector) | Original author: design and implementation |
+| Manish | [@Manish1542545211](https://github.com/Manish1542545211) | Contributor: code cleanup |
